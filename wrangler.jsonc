@@ -1,0 +1,18 @@
+// 歯科医院向けの院内ポスター作成ツールを Cloudflare Workers の static assets で配る設定（script なし）。
+// 型 = shihoshoshi-office-demo/wrangler.jsonc。配備は司令塔の手。名前は既存の Worker と重ねない。
+{
+	"$schema": "https://unpkg.com/wrangler@4.158.0/config-schema.json",
+	"name": "tedit-poster",
+	"compatibility_date": "2026-11-01",
+	// 同じ中身を workers.dev にも出すと住所が 2 つになる = 出さない
+	"workers_dev": false,
+	"preview_urls": false,
+	"assets": {
+		"directory": "./site",
+		"not_found_handling": "404-page",
+		"html_handling": "auto-trailing-slash"
+	},
+	"routes": [
+		{ "pattern": "poster.tedit-design.jp", "custom_domain": true }
+	]
+}

@@ -3,17 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="robots" content="index,follow">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>LINE予約ポスター作成｜歯科医院向け</title>
-  <meta name="description" content="歯科医院のLINE予約を案内する壁貼り用と受付用の掲示物を、医院名とQR画像から作成できます。">
+  <title>院内ポスター作成｜LINEからのご予約を案内する歯科医院向けツール</title>
+  <meta name="description" content="歯科医院の壁や受付に貼る、LINEからのご予約を案内するポスターを作れます。6種類のデザインから選び、医院名とQRコードを入れて、A4のPDFで保存できます。入力内容はブラウザの中だけで処理します。">
+  <link rel="canonical" href="https://poster.tedit-design.jp/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="院内ポスター作成">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://poster.tedit-design.jp/">
+  <meta property="og:title" content="院内ポスター作成｜LINEからのご予約を案内する歯科医院向けツール">
+  <meta property="og:description" content="歯科医院の壁や受付に貼る、LINEからのご予約を案内するポスターを作れます。6種類のデザインから選び、医院名とQRコードを入れて、A4のPDFで保存できます。入力内容はブラウザの中だけで処理します。">
+  <meta property="og:image" content="https://poster.tedit-design.jp/images/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="院内ポスター作成。6種類のデザインの見本">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"院内ポスター作成","url":"https://poster.tedit-design.jp/","description":"歯科医院の壁や受付に貼る、LINEからのご予約を案内するポスターを作れます。6種類のデザインから選び、医院名とQRコードを入れて、A4のPDFで保存できます。入力内容はブラウザの中だけで処理します。","inLanguage":"ja","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript"}</script>
   <link rel="icon" href="images/tooth.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="mast">
-    <h1><img src="images/tooth.png" width="48" height="48" alt=""><span>LINE</span>予約ポスター作成</h1>
+    <h1><img src="images/tooth.png" width="48" height="48" alt="">院内ポスター作成</h1>
+    <p class="audience wide">LINEからの予約の仕組みを導入済みの医院向けです</p>
     <div class="header-nav">
       <button type="button" class="plain" id="jump">見本へ</button>
       <button type="button" class="plain help-btn" id="help"><i class="question" aria-hidden="true">?</i>使い方</button>
@@ -22,6 +36,7 @@
   <main>
     <section class="editor" aria-labelledby="edit-heading">
       <div class="panel">
+        <p class="audience narrow">LINEからの予約の仕組みを導入済みの医院向けです</p>
         <div class="designs">
           <h2 id="design-heading">デザイン</h2>
           <div id="designs" role="group" aria-labelledby="design-heading"></div>
@@ -116,6 +131,7 @@
             <p>プレビューの背景だけが変わります。<br>印刷やPDFには入りません。</p>
           </div>
         </div>
+        <p class="fold-note" id="fold-note" hidden><span>二つ折りにして立てる紙です。</span><span>印刷すると上半分は逆さに出ます</span><span>（折ると両面が正しく読めます）。</span></p>
       </div>
       <div id="paper-area">
         <figure class="sheet" id="wall" aria-label="壁貼り用">
@@ -125,6 +141,7 @@
           <div class="half staff">
             <img class="art" width="2481" height="3508" alt="受付の方へ。お声がけの例、友だち追加後の登録方法、よく聞かれること。">
           </div>
+          <span class="fold-mark" aria-hidden="true">折り線</span>
           <div class="half patient">
             <img class="art" width="2481" height="3508" alt="お待ちの間に、LINE友だち追加。QRを読み取り、追加を押して「予約したい」と送ります。">
           </div>
@@ -148,11 +165,12 @@
       <p>見本の上にあるパレットで、壁や家具に近い色を試せます。背景色は印刷やPDFに入りません。</p>
     </div>
     <h3>LINEのQRコードを用意</h3>
-    <p>医院のLINE公式アカウントの管理画面で「友だちを増やす」から「友だち追加ガイド」を開き、友だち追加用のQRコード画像を保存します。</p>
+    <p>QRの画像は、導入の時にお渡ししています。お手元に無い時は、導入のご担当へお問い合わせください。</p>
     <p>「QR画像を選ぶ」で保存した画像を指定してください。印刷前に、スマートフォンで医院のアカウントが開くことを確認しましょう。</p>
+    <p class="aside">医院でLINE公式アカウントを管理している場合は、管理画面の「友だちを増やす」から「友だち追加ガイド」を開くと、QRコードの画像を保存できます。</p>
     <div id="guide-end">
       <h3>用紙を選んでPDF保存・印刷</h3>
-      <p>A4縦・片面・倍率100%で印刷します。余白とヘッダー・フッターは「なし」を選びます。受付用は中央の点線で山折りにして、QRコードを患者さん側に向けてください。</p>
+      <p>A4縦・片面・倍率100%で印刷します。余白とヘッダー・フッターは「なし」を選びます。受付カウンター用は、二つ折りにして立てる紙です。印刷すると上半分は逆さに出ます（折ると両面が正しく読めます）。中央の点線で山折りにして、QRコードを患者さん側に向けてください。</p>
       <p class="note">入力内容はページを閉じると消えます。あとで印刷する場合は、先にPDFを保存してください。</p>
     </div>
   </dialog>
@@ -164,7 +182,7 @@
     <div class="options" role="radiogroup" aria-label="出力する用紙">
       <label><input type="radio" name="scope" value="all" checked>2枚まとめて</label>
       <label><input type="radio" name="scope" value="wall">壁貼り用のみ</label>
-      <label><input type="radio" name="scope" value="counter">受付カウンター用のみ</label>
+      <label><input type="radio" name="scope" value="counter"><span>受付カウンター用のみ<em>二つ折りにして立てる紙</em></span></label>
     </div>
     <p id="export-message" class="note" role="status"></p>
     <p id="export-error" class="feedback problem" role="alert"></p>

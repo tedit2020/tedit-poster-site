@@ -314,6 +314,7 @@
       button.setAttribute("aria-pressed", String(selected));
       byId(button.dataset.type).hidden = !selected;
     }
+    byId("fold-note").hidden = type === "wall";
     updateCaption();
     resetScroll();
   }
@@ -412,7 +413,7 @@
     if (missing.length) tips.push(missing.join("・") + "は差し替え欄のまま出力されます。");
     if (pictures.has("qr")) tips.push(qrWarning || "掲示前にスマホでQRコードを読み取り、追加先の医院を確認してください。");
     if (operation === "print") tips.push("A4縦・片面・100%に設定し、余白とヘッダー・フッターはなしにしてください。");
-    if (scope() !== "wall") tips.push("受付用は中央で山折りにします。");
+    if (scope() !== "wall") tips.push("受付カウンター用は二つ折りにして立てる紙です。上半分は逆さに出ますが、折ると両面が正しく読めます。");
     byId("export-message").textContent = tips.join(" ");
   }
 
@@ -442,7 +443,7 @@
     }
     if (selected !== "all") doc.removePage(selected === "wall" ? 1 : 0);
     const title = { wall: "壁貼り用", counter: "受付カウンター用", all: "壁貼り用・受付用" }[selected];
-    const fileName = "LINE予約ポスター_" + design.name + "_" + title;
+    const fileName = "院内ポスター_" + design.name + "_" + title;
     doc.setTitle(fileName);
     const bytes = await doc.save();
     const link = document.createElement("a");

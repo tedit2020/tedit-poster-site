@@ -53,7 +53,6 @@ button svg {
 h1, h2, h3 { font-weight: 700; line-height: 1.45 }
 h1 { display: flex; align-items: center; font-size: 20px; letter-spacing: .02em }
 h1 img { margin: 0 12px 0 -3px; object-fit: contain }
-h1 span { color: var(--green); margin-right: .09em; letter-spacing: .01em }
 h2 { font-size: 17px; letter-spacing: .02em }
 [hidden] { display: none !important }
 .mast {
@@ -91,6 +90,16 @@ main > section { min-width: 0 }
   width: 100%;
   padding: 26px var(--gap) 18px;
 }
+.audience {
+  padding: 6px 13px;
+  border-radius: 9px;
+  background: var(--soft);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+}
+.audience.wide { margin: 0 auto 0 22px }
+.audience.narrow { display: none }
 .designs {
   padding-bottom: 23px;
   margin-bottom: 20px;
@@ -307,7 +316,12 @@ input[type="text"]:focus, input[type="tel"]:focus {
   align-items: center;
   justify-content: center;
 }
-.toolbar { gap: 14px; padding: 22px 12px 0 }
+.toolbar { gap: 14px; padding: 22px 12px 0; flex-wrap: wrap }
+.fold-note { flex: 0 0 100%; text-align: center; font-size: 13px; line-height: 1.6; color: var(--ink) }
+.fold-note span { display: inline-block }
+.preview:has(.fold-note:not([hidden])) .sheet { width: calc(var(--sheet-width) - 24px) }
+.preview.dark .fold-note { color: white }
+.fold-mark { display: none }
 .tabs, .zoom {
   background: #fff;
   padding: 4px;
@@ -350,6 +364,15 @@ input[type="text"]:focus, input[type="tel"]:focus {
 @media screen {
   .folded .staff { top: 50%; transform: rotate(180deg) }
   .folded .patient { top: 0 }
+  .fold-mark {
+    display: block;
+    position: absolute; z-index: 1; top: 50%; right: 0;
+    transform: translateY(-50%);
+    padding: 2px 9px;
+    border-radius: 9px 0 0 9px;
+    background: var(--ink); color: white;
+    font-size: 11px; font-weight: 600; line-height: 1.5;
+  }
   .folded::after {
     content: "";
     position: absolute; top: 50%; left: 0; right: 0;
@@ -373,6 +396,8 @@ dialog::backdrop { background: #082b2569; backdrop-filter: blur(2px) }
 dialog h2 { font-size: 19px }
 dialog h3 { margin: 20px 0 6px; font-size: 15px }
 dialog p { font-size: 14px; line-height: 1.8; margin-top: 8px; color: var(--sub) }
+dialog .aside { font-size: 12px; line-height: 1.7 }
+.options em { display: block; font-size: 12px; font-style: normal; color: var(--sub) }
 dialog .actions { margin-top: 20px; grid-template-columns: 1fr 1.4fr }
 dialog .close { margin: -3px -6px 0 0 }
 .note { margin-top: 18px; padding: 12px 14px; border-radius: 9px; background: #eff6f2; color: #395e54; font-size: 13px }
@@ -411,6 +436,8 @@ dialog .close { margin: -3px -6px 0 0 }
 @media screen and (max-width: 830px) {
   :root { --gap: 24px; --header: 64px; --field-gap: 16px }
   main { display: flex; flex-direction: column }
+  .audience.wide { display: none }
+  .audience.narrow { display: block; margin-bottom: 18px; padding-block: 9px }
   .editor { border-right: none }
   .panel { max-width: 580px; margin-inline: auto; padding-block: 21px }
   .mast { scroll-margin-top: var(--header) }
