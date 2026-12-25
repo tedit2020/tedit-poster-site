@@ -4,4 +4,4 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Permissions-Policy: geolocation=(), microphone=(), camera=()
-  X-Poster-Release: v7-1
+  X-Poster-Release: v7-2

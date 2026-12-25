@@ -116,6 +116,52 @@
     ctx.imageSmoothingEnabled = !isQr || factor < 1;
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, Math.round((width - w) / 2), Math.round((height - h) / 2), w, h);
+    if (isQr) tintCode(ctx);
+  }
+
+  // Smaller copies are quicker to read, and blurry codes often read better there. Full size is the last try.
+  function decode(canvas) {
+    for (const side of [620, 410, canvas.width]) {
+      let source = canvas;
+      if (side !== canvas.width) {
+        source = document.createElement("canvas");
+        source.width = source.height = side;
+        source.getContext("2d", { willReadFrequently: true }).drawImage(canvas, 0, 0, side, side);
+      }
+      const scan = source.getContext("2d").getImageData(0, 0, source.width, source.height);
+      const code = jsQR(scan.data, source.width, source.height, { inversionAttempts: "attemptBoth" });
+      if (code) return code.binaryData.join();
+    }
+    return null;
+  }
+
+  // Gray pixels move from black-white to ink-white. Colored pixels, such as a center logo, stay as they are.
+  // If the tinted code does not read back as the same data, the original colors are kept.
+  function tintCode(ctx) {
+    const { width, height } = ctx.canvas;
+    try {
+      const before = decode(ctx.canvas);
+      if (!before) return;
+      const original = ctx.getImageData(0, 0, width, height);
+      const tinted = new ImageData(new Uint8ClampedArray(original.data), width, height);
+      const px = tinted.data;
+      const ink = [1, 3, 5].map(at => parseInt(design.ink.slice(at, at + 2), 16));
+      for (let i = 0; i < px.length; i += 4) {
+        const r = px[i], g = px[i + 1], b = px[i + 2];
+        const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+        const amount = Math.min(1, Math.max(0, (72 - chroma) / 40));
+        if (!amount) continue;
+        const light = (.299 * r + .587 * g + .114 * b) / 255;
+        for (let c = 0; c < 3; c++) {
+          const target = ink[c] + (255 - ink[c]) * light;
+          px[i + c] += (target - px[i + c]) * amount;
+        }
+      }
+      ctx.putImageData(tinted, 0, 0);
+      if (decode(ctx.canvas) !== before) ctx.putImageData(original, 0, 0);
+    } catch {
+      // Keep the code as drawn.
+    }
   }
 
   function repaint(changed) {
@@ -188,10 +234,7 @@
   function readableCode() {
     try {
       const canvas = slots.find(s => s.type === "counter" && s.field.name === "qr").canvas;
-      const ctx = canvas.getContext("2d");
-      const { width, height } = canvas;
-      const scan = ctx.getImageData(0, 0, width, height);
-      return Boolean(jsQR(scan.data, width, height, { inversionAttempts: "attemptBoth" }));
+      return decode(canvas) !== null;
     } catch {
       return false;
     }
