@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>LINE予約ポスター作成｜歯科医院向け</title>
+  <meta name="description" content="歯科医院のLINE予約を案内する壁貼り用と受付用の掲示物を、医院名とQR画像から作成できます。">
+  <link rel="icon" href="images/tooth.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="mast">
+    <h1><img src="images/tooth.png" width="48" height="48" alt=""><span>LINE</span>予約ポスター作成</h1>
+    <div class="header-nav">
+      <button type="button" class="plain" id="jump">見本へ</button>
+      <button type="button" class="plain help-btn" id="help"><i class="question" aria-hidden="true">?</i>使い方</button>
+    </div>
+  </header>
+  <main>
+    <section class="editor" aria-labelledby="edit-heading">
+      <div class="panel">
+        <div class="designs">
+          <h2 id="design-heading">デザイン</h2>
+          <div id="designs" role="group" aria-labelledby="design-heading"></div>
+        </div>
+        <div class="heading-row">
+          <h2 id="edit-heading">医院情報</h2>
+          <button type="button" class="plain clear" id="clear" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2.1 7.6"/></svg>リセット
+          </button>
+        </div>
+        <p class="intro">壁貼り用と受付用の両方に反映されます。</p>
+        <form autocomplete="off" id="settings">
+          <div class="field">
+            <label for="clinic">医院名</label>
+            <input id="clinic" name="clinic" type="text" maxlength="40" placeholder="正式な医院名を入力" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="tel">電話番号 <small>壁貼り用のみ</small></label>
+            <input id="tel" name="tel" type="tel" maxlength="24" autocomplete="off" placeholder="市外局番から入力">
+          </div>
+          <div class="field">
+            <div class="heading-row">
+              <label for="qr">友だち追加用のQRコード</label>
+              <button type="button" class="plain hint" id="qr-help">入手方法</button>
+            </div>
+            <div class="file-row">
+              <label class="picker qr-picker" for="qr">
+                <input id="qr" name="qr" type="file" accept="image/png,image/jpeg,image/webp" aria-label="LINEの友だち追加用QR画像を選ぶ">
+                <i class="qr-sign" aria-hidden="true"><b></b><b></b><b></b><b></b></i>
+                <span class="pick-text"><strong>QR画像を選ぶ</strong><span>またはここにドラッグ</span></span>
+              </label>
+              <button type="button" class="remove" data-remove="qr" aria-label="QR画像を取り除く" hidden>×</button>
+            </div>
+            <p class="feedback" id="qr-status" role="status"></p>
+          </div>
+          <div class="field">
+            <label for="logo">ロゴ画像 <small>任意</small></label>
+            <div class="file-row">
+              <label class="picker" for="logo">
+                <input id="logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp" aria-label="ロゴ画像を選ぶ">
+                <i class="picture-sign" aria-hidden="true"></i>
+                <span class="pick-text"><strong>ロゴ画像を選ぶ</strong></span>
+              </label>
+              <button type="button" class="remove" data-remove="logo" aria-label="ロゴ画像を取り除く" hidden>×</button>
+            </div>
+            <p class="feedback" id="logo-status" role="status"></p>
+          </div>
+          <p class="formats">画像形式　PNG・JPEG・WebP</p>
+        </form>
+        <div class="outputs">
+          <div class="actions">
+            <button type="button" class="primary" id="save">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>PDFを保存
+            </button>
+            <button type="button" class="secondary" id="print">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7zM17 11h1"/></svg>印刷
+            </button>
+          </div>
+          <p class="privacy"><i class="lock" aria-hidden="true"></i>入力内容はこのブラウザ内で処理します。</p>
+          <p class="feedback" role="status" id="result"></p>
+        </div>
+      </div>
+    </section>
+    <section class="preview" aria-label="ポスターのプレビュー">
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="見本を選択">
+          <button type="button" data-type="wall" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20H5zM9 7h6M9 11h6"/></svg>壁貼り用
+          </button>
+          <button type="button" data-type="counter" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h13l4 14H10L6 5 1 19h9M12 10h4M13 14h4"/></svg>受付カウンター用
+          </button>
+        </div>
+        <button class="zoom" type="button" aria-label="大きく表示" title="大きく表示" aria-pressed="false" id="zoom">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7.5 10.5h6"/><path class="plus" d="M10.5 7.5v6"/></svg>
+        </button>
+        <div class="surround">
+          <button type="button" class="zoom" id="backdrop" aria-expanded="false" aria-controls="surface-menu" title="プレビューの背景色" aria-label="プレビューの背景色">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7a9.3 9.3 0 1 0 0 18.6c2.5 0 2.4-1.7 1.5-3.2-.8-1.5-.3-2.8 1.5-2.8h2c3 0 4.3-1.8 4.3-4.6 0-4.5-4.1-8-9.3-8z"/><path d="M7.4 12.7h.15M9.2 8.4h.15M14.2 7.5h.15M17.3 11h.15" stroke-width="2.7"/></svg>
+            <span>背景色</span>
+          </button>
+          <div id="surface-menu" hidden role="group" aria-label="掲示場所の色を選ぶ">
+            <strong>掲示場所の色</strong>
+            <div class="swatches">
+              <button type="button" data-color="#edf4f0" aria-pressed="true"><i></i>標準</button>
+              <button type="button" data-color="#fafaf9" aria-pressed="false"><i></i>白壁</button>
+              <button type="button" data-color="#dfc4a1" aria-pressed="false"><i></i>白木</button>
+              <button type="button" data-color="#a6afac" aria-pressed="false"><i></i>グレー</button>
+              <button type="button" data-color="#635046" aria-pressed="false"><i></i>こげ茶</button>
+              <label><input id="surface-custom" type="color" value="#aec5bf" aria-label="好みの背景色を指定"><span>自由</span></label>
+            </div>
+            <p>プレビューの背景だけが変わります。<br>印刷やPDFには入りません。</p>
+          </div>
+        </div>
+      </div>
+      <div id="paper-area">
+        <figure class="sheet" id="wall" aria-label="壁貼り用">
+          <img class="art" width="2481" height="3508" alt="LINEでご予約いただけます。QRを読み取って友だち追加し、「予約したい」と送ります。日時を選んで申し込むと、受付の確認後に確定のお知らせが届きます。">
+        </figure>
+        <figure class="sheet folded" id="counter" hidden aria-label="受付カウンター用">
+          <div class="half staff">
+            <img class="art" width="2481" height="3508" alt="受付の方へ。お声がけの例、友だち追加後の登録方法、よく聞かれること。">
+          </div>
+          <div class="half patient">
+            <img class="art" width="2481" height="3508" alt="お待ちの間に、LINE友だち追加。QRを読み取り、追加を押して「予約したい」と送ります。">
+          </div>
+        </figure>
+      </div>
+      <div class="paper-caption">
+        <span id="size">A4 縦・片面</span>
+        <button type="button" class="plain hint" id="orientation" hidden>印刷の向きを見る</button>
+      </div>
+    </section>
+  </main>
+  <noscript>作成ツールを使うには、ブラウザでJavaScriptを有効にしてください。</noscript>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="heading-row">
+      <h2 id="guide-title">ポスターの作り方</h2>
+      <button class="close" type="button" aria-label="説明を閉じる">×</button>
+    </div>
+    <div id="guide-start">
+      <h3>デザインを選んで医院情報を入力</h3>
+      <p>医院名は両方に、電話番号は壁貼り用だけに入ります。ロゴは省略できます。途中でデザインを変えても、入力内容と画像はそのまま使えます。</p>
+      <p>見本の上にあるパレットで、壁や家具に近い色を試せます。背景色は印刷やPDFに入りません。</p>
+    </div>
+    <h3>LINEのQRコードを用意</h3>
+    <p>医院のLINE公式アカウントの管理画面で「友だちを増やす」から「友だち追加ガイド」を開き、友だち追加用のQRコード画像を保存します。</p>
+    <p>「QR画像を選ぶ」で保存した画像を指定してください。印刷前に、スマートフォンで医院のアカウントが開くことを確認しましょう。</p>
+    <div id="guide-end">
+      <h3>用紙を選んでPDF保存・印刷</h3>
+      <p>A4縦・片面・倍率100%で印刷します。余白とヘッダー・フッターは「なし」を選びます。受付用は中央の点線で山折りにして、QRコードを患者さん側に向けてください。</p>
+      <p class="note">入力内容はページを閉じると消えます。あとで印刷する場合は、先にPDFを保存してください。</p>
+    </div>
+  </dialog>
+  <dialog id="export" aria-labelledby="export-title">
+    <div class="heading-row">
+      <h2 id="export-title">PDFにする用紙</h2>
+      <button class="close" type="button" aria-label="用紙選択を閉じる">×</button>
+    </div>
+    <div class="options" role="radiogroup" aria-label="出力する用紙">
+      <label><input type="radio" name="scope" value="all" checked>2枚まとめて</label>
+      <label><input type="radio" name="scope" value="wall">壁貼り用のみ</label>
+      <label><input type="radio" name="scope" value="counter">受付カウンター用のみ</label>
+    </div>
+    <p id="export-message" class="note" role="status"></p>
+    <p id="export-error" class="feedback problem" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="secondary cancel">戻る</button>
+      <button type="button" class="primary" id="confirm">PDFを保存</button>
+    </div>
+  </dialog>
+  <dialog id="erase" aria-labelledby="erase-title">
+    <h2 id="erase-title">入力内容をリセットしますか？</h2>
+    <p>医院名、電話番号、選んだ画像が両方のポスターから消えます。</p>
+    <div class="actions">
+      <button type="button" class="secondary cancel" autofocus>戻る</button>
+      <button type="button" class="primary" id="erase-all">リセットする</button>
+    </div>
+  </dialog>
+  <script src="lib/pdf-lib.min.js"></script>
+  <script src="lib/jsQR.js"></script>
+  <script src="poster-data.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>
